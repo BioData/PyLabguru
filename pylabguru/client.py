@@ -4,11 +4,35 @@ from urllib.parse import urljoin
 
 from .auth import TokenAuth
 from .exceptions import APIError, NotFoundError, ValidationError, RateLimitError
-from .resources.antibodies import AntibodiesResource
-from .resources.experiments import ExperimentsResource
-from .resources.protocols import ProtocolsResource
-from .resources.stocks import StocksResource
-from .resources.projects import ProjectsResource
+
+# Import all resources
+from .resources import (
+    # Core Resources
+    AntibodiesResource, AttachmentsResource, BacteriaResource, BoxesResource,
+    CellLinesResource, CommentsResource, CompaniesResource, CompoundsResource,
+    DatasetsResource, DocumentsResource, EventsResource, ExperimentsResource,
+    FlagsResource, FliesResource, FungiResource, GenesResource,
+    InstrumentsResource, LipidsResource, MaterialsResource, MilestonesResource,
+    NotesResource, PapersResource, PlantsResource, PlasmidsResource,
+    PlatesResource, PrimersResource, ProjectsResource, ProteinsResource,
+    ProtocolsResource, ReportsResource, SeedsResource, SequencesResource,
+    SopsResource, StocksResource, StoragesResource, TagsResource,
+    TeamsResource, TissuesResource, UnitsResource, VectorsResource,
+    VirusesResource, VisualizationsResource, WebhooksResource, WorkflowsResource,
+    WormsResource, YeastsResource,
+    
+    # Maintenance System
+    MaintenanceEventsResource, MaintenanceTemplatesResource,
+    MaintenanceTypesResource, MaintenancesResource,
+    
+    # Rodent Management
+    RodentCagesResource, RodentSpecimensResource, RodentStrainsResource,
+    
+    # Legacy/Additional Resources
+    AlignmentsResource, FiguresResource, LineitemsResource, MembersResource,
+    MessagesResource, OrdersResource, OrganismsResource, RecipesResource,
+    SpecimenTreatmentsResource, WhiteboardPostsResource, ZebrafishResource
+)
 
 
 class LabguruClient:
@@ -28,12 +52,77 @@ class LabguruClient:
         self.timeout = timeout
         self.auth = TokenAuth(base_url, email, password)
         
-        # Initialize resource endpoints
+        # Initialize core resource endpoints
         self.antibodies = AntibodiesResource(self)
+        self.attachments = AttachmentsResource(self)
+        self.bacteria = BacteriaResource(self)
+        self.boxes = BoxesResource(self)
+        self.cell_lines = CellLinesResource(self)
+        self.comments = CommentsResource(self)
+        self.companies = CompaniesResource(self)
+        self.compounds = CompoundsResource(self)
+        self.datasets = DatasetsResource(self)
+        self.documents = DocumentsResource(self)
+        self.events = EventsResource(self)
         self.experiments = ExperimentsResource(self)
-        self.protocols = ProtocolsResource(self)
-        self.stocks = StocksResource(self)
+        self.flags = FlagsResource(self)
+        self.flies = FliesResource(self)
+        self.fungi = FungiResource(self)
+        self.genes = GenesResource(self)
+        self.instruments = InstrumentsResource(self)
+        self.lipids = LipidsResource(self)
+        self.materials = MaterialsResource(self)
+        self.milestones = MilestonesResource(self)
+        self.notes = NotesResource(self)
+        self.papers = PapersResource(self)
+        self.plants = PlantsResource(self)
+        self.plasmids = PlasmidsResource(self)
+        self.plates = PlatesResource(self)
+        self.primers = PrimersResource(self)
         self.projects = ProjectsResource(self)
+        self.proteins = ProteinsResource(self)
+        self.protocols = ProtocolsResource(self)
+        self.reports = ReportsResource(self)
+        self.seeds = SeedsResource(self)
+        self.sequences = SequencesResource(self)
+        self.sops = SopsResource(self)
+        self.stocks = StocksResource(self)
+        self.storages = StoragesResource(self)
+        self.tags = TagsResource(self)
+        self.teams = TeamsResource(self)
+        self.tissues = TissuesResource(self)
+        self.units = UnitsResource(self)
+        self.vectors = VectorsResource(self)
+        self.viruses = VirusesResource(self)
+        self.visualizations = VisualizationsResource(self)
+        self.webhooks = WebhooksResource(self)
+        self.workflows = WorkflowsResource(self)
+        self.worms = WormsResource(self)
+        self.yeasts = YeastsResource(self)
+        
+        # Initialize maintenance system resources
+        self.maintenance_events = MaintenanceEventsResource(self)
+        self.maintenance_templates = MaintenanceTemplatesResource(self)
+        self.maintenance_types = MaintenanceTypesResource(self)
+        self.maintenances = MaintenancesResource(self)
+        
+        # Initialize rodent management resources
+        self.rodent_cages = RodentCagesResource(self)
+        self.rodent_specimens = RodentSpecimensResource(self)
+        self.rodent_strains = RodentStrainsResource(self)
+        
+        # Initialize legacy/additional resources
+        self.alignments = AlignmentsResource(self)
+        self.figures = FiguresResource(self)
+        self.lineitems = LineitemsResource(self)
+        self.members = MembersResource(self)
+        self.messages = MessagesResource(self)
+        self.orders = OrdersResource(self)
+        self.organisms = OrganismsResource(self)
+        self.recipes = RecipesResource(self)
+        self.specimen_treatments = SpecimenTreatmentsResource(self)
+        self.whiteboard_posts = WhiteboardPostsResource(self)
+        self.zebrafish = ZebrafishResource(self)
     
     def _make_request(
         self,
