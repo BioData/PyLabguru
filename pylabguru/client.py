@@ -20,18 +20,22 @@ from .resources import (
     TeamsResource, TissuesResource, UnitsResource, VectorsResource,
     VirusesResource, VisualizationsResource, WebhooksResource, WorkflowsResource,
     WormsResource, YeastsResource,
-    
+
     # Maintenance System
     MaintenanceEventsResource, MaintenanceTemplatesResource,
     MaintenanceTypesResource, MaintenancesResource,
-    
+
     # Rodent Management
     RodentCagesResource, RodentSpecimensResource, RodentStrainsResource,
-    
+
     # Legacy/Additional Resources
     AlignmentsResource, FiguresResource, LineitemsResource, MembersResource,
     MessagesResource, OrdersResource, OrganismsResource, RecipesResource,
-    SpecimenTreatmentsResource, WhiteboardPostsResource, ZebrafishResource
+    SpecimenTreatmentsResource, WhiteboardPostsResource, ZebrafishResource,
+
+    # New API Resources (v6.12+)
+    CollectionsResource, CollectionItemsResource, ElementsResource,
+    MeasurementsResource, PoolEventsResource, SectionsResource, ShoppingListsResource
 )
 
 
@@ -123,6 +127,15 @@ class LabguruClient:
         self.specimen_treatments = SpecimenTreatmentsResource(self)
         self.whiteboard_posts = WhiteboardPostsResource(self)
         self.zebrafish = ZebrafishResource(self)
+
+        # Initialize new API resources (v6.12+)
+        self.collections = CollectionsResource(self)
+        self.collection_items = CollectionItemsResource(self)
+        self.elements = ElementsResource(self)
+        self.measurements = MeasurementsResource(self)
+        self.pool_events = PoolEventsResource(self)
+        self.sections = SectionsResource(self)
+        self.shopping_lists = ShoppingListsResource(self)
     
     def _make_request(
         self,

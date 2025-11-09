@@ -70,6 +70,14 @@ from .specimen_treatments import SpecimenTreatmentsResource
 from .whiteboard_posts import WhiteboardPostsResource
 from .zebrafish import ZebrafishResource
 
+# New API Resources (v6.12+)
+from .collections import CollectionsResource, CollectionItemsResource
+from .elements import ElementsResource
+from .measurements import MeasurementsResource
+from .pool_events import PoolEventsResource
+from .sections import SectionsResource
+from .shopping_lists import ShoppingListsResource
+
 __all__ = [
     # Core Resources
     'AntibodiesResource',
@@ -141,5 +149,14 @@ __all__ = [
     'RecipesResource',
     'SpecimenTreatmentsResource',
     'WhiteboardPostsResource',
-    'ZebrafishResource'
+    'ZebrafishResource',
+
+    # New API Resources (v6.12+)
+    'CollectionsResource',
+    'CollectionItemsResource',
+    'ElementsResource',
+    'MeasurementsResource',
+    'PoolEventsResource',
+    'SectionsResource',
+    'ShoppingListsResource'
 ]
